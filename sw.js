@@ -12,7 +12,7 @@ const ASSETS = [
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => Promise.allSettled(ASSETS.map(a => c.add(a))))
+      .then(c => Promise.allSettled(ASSETS.map(url => c.add(new Request(url, { cache: "reload" })))))
       .then(() => self.skipWaiting())
   );
 });
